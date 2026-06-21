@@ -1,0 +1,73 @@
+name: Build Windows Release
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Clone Flutter SDK
+        uses: actions/checkout@v4
+        with:
+          repository: flutter/flutter
+          ref: stable
+          path: flutter/flutter
+
+      - name: Set up Flutter
+        run: |
+          $env:Path = "C:\flutter\flutter\bin;$env:Path"
+          flutter --version
+          flutter config --enable-windows-desktop
+          flutter doctor
+
+      - name: Cache Flutter dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~\AppData\Local\Pub\Cache
+            C:\flutter\flutter\bin\cache
+          key: ${{ runner.os }}-flutter-${{ hashFiles('**/pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-flutter-
+
+      - name: Install dependencies
+        run: |
+          $env:Path = "C:\flutter\flutter\bin;$env:Path"
+          flutter pub get
+
+      - name: Analyze code
+        run: |
+          $env:Path = "C:\flutter\flutter\bin;$env:Path"
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Build Windows release
+        run: |
+          $env:Path = "C:\flutter\flutter\bin;$env:Path"
+          flutter build windows --release
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: |
+            build\windows\runner\Release\*.exe
+            build\windows\runner\Release\*.dll
+            build\windows\runner\Release\*.pdb
+            build\windows\runner\Release\data
+          compression-level: 9
+
+      - name: Upload full build
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-full-build
+          path: build\windows\runner\Release
+          compression-level: 5

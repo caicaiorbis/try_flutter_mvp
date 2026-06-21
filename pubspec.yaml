@@ -1,0 +1,52 @@
+name: project_assistant
+description: A productivity tool for SQL file management, time planning, and project organization.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.4.9
+
+  # File & Directory Handling
+  path: ^1.8.3
+  path_provider: ^2.1.1
+
+  # HTTP & API
+  http: ^1.1.0
+
+  # Local Storage
+  sqflite_common_ffi: ^2.3.0
+  shared_preferences: ^2.2.2
+
+  # Date/Time Management
+  table_calendar: ^3.0.9
+  intl: ^0.18.1
+
+  # UI Components
+  data_table_2: ^2.5.8
+  flutter_slidable: ^3.0.1
+
+  # File Picker
+  file_picker: ^6.1.1
+
+  # Desktop specific
+  desktop_drop: ^0.4.4
+  window_manager: ^0.3.7
+
+  # Utilities
+  uuid: ^4.2.1
+  collection: ^1.18.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+
+flutter:
+  uses-material-design: true
